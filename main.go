@@ -1,6 +1,7 @@
 package main
 
 import (
+	"log"
 	"net/http"
 )
 
@@ -12,8 +13,10 @@ func main() {
 	mux.Handle("/", http.FileServer(http.Dir(rootPath)))
 
 	server := &http.Server{
-		Addr:    port,
+		Addr:    ":" + port,
 		Handler: mux,
 	}
-	server.ListenAndServe()
+
+	log.Printf("Serving files from %s on port: %s\n", rootPath, port)
+	log.Fatal(server.ListenAndServe())
 }
